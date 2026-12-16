@@ -1,6 +1,6 @@
 ---
 name: hindsight
-description: Widen a portrait (vertical) video to landscape 16:9 by filling the sidebars with real scenery the camera captured elsewhere in the clip, instead of blur or AI fill. Also replaces black or blurred sidebars in landscape videos. Use when someone uploads a video and asks to widen it, make it landscape or 16:9, fill the sides, remove the blurred or black bars, or "Hindsight" it.
+description: Widen portrait video to 16:9 by filling the sides with real scenery from elsewhere in the clip, not blur or AI. Use when asked to widen a video, make it landscape or fill the sides.
 ---
 
 # Hindsight: widen portrait video with real scenery

@@ -6,15 +6,29 @@ When a vertical video is shown on a wide screen you usually get black bars or a 
 
 The live picture stays untouched in the centre. The rebuilt sidebars are softly blurred and dimmed so viewers can tell they are reconstructed. Nothing is invented: anything the camera never saw falls back to a conventional blur.
 
-## Example: filmed from a train
+## Examples
 
-Portrait clip shot through a train window (left) and the Hindsight result (right). The sidebars are real scenery the train passed a moment earlier or was about to pass.
+### Handheld in the city
+
+A portrait clip panning across Sydney buildings (left) and the Hindsight result (right). About 71% of the sidebar area comes from real footage of the street, captured as the phone moved.
+
+![Before and after: Sydney city clip widened to 16:9](examples/city-compare.jpg)
+
+![Hindsight widening a handheld city clip](examples/city-after.gif)
+
+Videos: [original iPhone clip](examples/city-original.mov) · [Hindsight result (16:9)](examples/city-after.mp4)
+
+### Filmed from a train
+
+A portrait clip shot through a train window (left) and the result (right). Hindsight spots that the camera is travelling and switches mode: the sidebars show scenery the train passed a moment earlier or was about to pass, with the near track moving faster than the distant trees.
 
 ![Before and after: portrait train clip widened to 16:9](examples/train-compare.jpg)
 
 ![Hindsight widening a train-window clip](examples/train-after.gif)
 
-Full clips: [before (portrait)](examples/train-before.mp4) · [after (16:9)](examples/train-after.mp4)
+Videos: [original iPhone clip](examples/train-original.mov) · [Hindsight result (16:9)](examples/train-after.mp4)
+
+The originals are untouched iPhone files (HEVC with HDR), so download them to play; some browsers won't play them inline. Try them yourself with `python3 scripts/widen.py examples/city-original.mov out.mp4`.
 
 ## What it can do
 
@@ -33,22 +47,122 @@ To spot a travelling shot, Hindsight looks for steady one-way motion where near 
 
 **Reports how much is real.** Each run prints the share of sidebar area filled from real footage. Areas the camera never saw fall back to a dark blur, and `--debug` tints them red.
 
-## Usage
+## How to use it
+
+There are two ways to run Hindsight:
+
+- **On any device, with no setup, using Claude.** This works on iPhone, iPad, Android, and in a web browser. Best for short clips.
+- **On your own computer.** This works on Mac, Windows and Linux. Best for longer clips, batches or full control.
+
+### Option 1: In Claude (iPhone, iPad, Android, web, desktop)
+
+Hindsight is packaged as a Claude Skill. Claude runs it for you in the cloud, so your phone does no processing.
+
+**One-time setup** (easiest on a computer or in a phone's web browser):
+
+1. Download [`skill/hindsight.skill`](skill/hindsight.skill) from this repository. Tap the file, then the download button.
+2. Sign in at [claude.ai](https://claude.ai). In **Settings → Capabilities**, make sure **Code execution and file creation** is on (newer layouts call it **Create and edit files**). Skills need it.
+3. Go to **[Customize → Skills](https://claude.ai/customize/skills)**, upload `hindsight.skill`, and check that it's switched on.
+
+**Every time after that:**
+
+1. Open the Claude app on any device (or claude.ai) and start a new chat.
+2. Attach a portrait video straight from your camera roll.
+3. Type **"widen this video"**.
+4. Claude sends back the 16:9 version, and tells you how much of the sidebars came from real footage.
+
+You can also ask for changes in plain words, like *"make the sides sharper"*, *"keep the colours as bright as the middle"* or *"make it 4K"*.
+
+Tips: clips up to about 30 seconds work best; for longer ones Claude will offer to process the first 30 seconds. Menu names in Claude can change over time; if they differ, see Anthropic's guide to [using skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+### Option 2: On your computer
+
+You need **Python 3.9 or newer**, **ffmpeg**, and three Python packages. First, get the code: click the green **Code** button on this page → **Download ZIP**, then unzip it. Or, with git:
 
 ```sh
-pip install opencv-python-headless numpy scipy   # plus ffmpeg on your PATH
-python3 scripts/widen.py input.mov "output.mp4"
+git clone https://github.com/robhellstrom/Hindsight.git
 ```
 
-| Want | Option |
+Then follow the steps for your system.
+
+<details open>
+<summary><b>macOS</b></summary>
+
+1. Install [Homebrew](https://brew.sh) if you don't have it, then in **Terminal**:
+   ```sh
+   brew install python ffmpeg
+   ```
+2. Go into the Hindsight folder and set up a private Python environment, which only needs doing once:
+   ```sh
+   cd ~/Downloads/Hindsight-main      # or wherever you put it
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install opencv-python-headless numpy scipy
+   ```
+3. Widen a video. Tip: drag the video from Finder into the Terminal window to type its path for you.
+   ```sh
+   python3 scripts/widen.py ~/Movies/IMG_1234.mov "IMG_1234 widened.mp4"
+   ```
+   Next time, just `cd` into the folder and run `source .venv/bin/activate` before step 3.
+
+To get a video off your iPhone, AirDrop it to your Mac or export it from Photos (**File → Export → Export Unmodified Original**).
+</details>
+
+<details>
+<summary><b>Windows</b></summary>
+
+1. Install Python from [python.org](https://www.python.org/downloads/). In the installer, tick **"Add python.exe to PATH"**.
+2. Install ffmpeg. In **PowerShell**:
+   ```powershell
+   winget install Gyan.FFmpeg
+   ```
+   Then close and reopen PowerShell so it can find ffmpeg.
+3. Go into the Hindsight folder and install the packages, which only needs doing once:
+   ```powershell
+   cd $HOME\Downloads\Hindsight-main
+   py -m pip install opencv-python-headless numpy scipy
+   ```
+4. Widen a video:
+   ```powershell
+   py scripts\widen.py "C:\Users\you\Videos\IMG_1234.mov" "IMG_1234 widened.mp4"
+   ```
+</details>
+
+<details>
+<summary><b>Linux</b></summary>
+
+```sh
+sudo apt install python3 python3-venv ffmpeg      # Debian/Ubuntu; use your distro's package manager otherwise
+cd Hindsight
+python3 -m venv .venv && source .venv/bin/activate
+pip install opencv-python-headless numpy scipy
+python3 scripts/widen.py input.mov "output.mp4"
+```
+</details>
+
+**What you'll see:** Hindsight prints which camera model it chose (turning or travelling) and finishes with a line like `sidebar coverage from real footage: mean 71%`. Above about 50% is a good result. A low figure means the camera barely moved, so there was little extra scenery to use. Expect roughly 10 seconds of processing per second of 1080p video on a modest computer. The output keeps the original sound.
+
+**Options:**
+
+| Want | Add this |
 |---|---|
 | Sharper sidebars | `--blur 0` (or `--blur 4`) |
 | Sidebars as bright and colourful as the centre | `--dim 1 --sat 1` |
 | 4K or smaller output | `--height 2160` / `--height 720` |
-| Force a camera model | `--mode travel` / `--mode pan` |
-| Show never-seen areas | `--debug` |
+| Force a camera model | `--mode travel` (train, car, boat) / `--mode pan` |
+| Show never-seen areas (tinted red) | `--debug` |
 
-Runs on macOS, Windows and Linux with Python 3.9+. Expect roughly 10 seconds of processing per second of 1080p video on a small machine.
+Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 2160`
+
+**Try it on the examples first:** `python3 scripts/widen.py examples/city-original.mov city-test.mp4`
+
+### Troubleshooting
+
+- **`ffmpeg not found`**: ffmpeg isn't installed or isn't on your PATH. Reinstall it as above, then open a new terminal window.
+- **`No module named cv2` (or `numpy` / `scipy`)**: the packages aren't installed in the Python you're running. On Mac or Linux, run `source .venv/bin/activate` first.
+- **`externally-managed-environment` error from pip**: use the `.venv` steps above, rather than installing into the system Python.
+- **Sides mostly blurry**: the camera hardly moved. Hindsight can only show what the camera actually saw, so a slow pan or gentle sway while filming gives it much more to work with.
+- **"nothing to do" on a landscape video**: it's genuine landscape footage with no side bars, so there's nothing to replace.
 
 ## Limits
 
@@ -64,4 +178,6 @@ Runs on macOS, Windows and Linux with Python 3.9+. Expect roughly 10 seconds of 
 | `scripts/widen.py` | Entry point. Normalises the input, picks the camera model, builds the panorama for turning shots. |
 | `scripts/travel.py` | Travelling-camera model (trains, cars, boats). |
 | `scripts/pillarbox.py` | Detects black or blurred side bars in landscape uploads. |
-| `SKILL.md` | Lets Claude run Hindsight as a skill: upload a video and ask it to widen it. |
+| `SKILL.md` | Instructions Claude follows when running Hindsight as a skill. |
+| `skill/hindsight.skill` | The packaged Claude Skill, ready to upload (see Option 1). |
+| `examples/` | The before/after videos and images shown above. |
