@@ -9,6 +9,8 @@ Hindsight turns a portrait video into landscape 16:9. The live picture stays unt
 
 Clips filmed from a moving train, car or boat are detected automatically and use a travelling-camera mode: scenery ahead of the frame comes from later moments, scenery already passed from earlier ones, with near rows (track, road) shifted faster than far rows (trees, hills) and the phone's tilt followed. Only one side is missing at the very start and end of the clip.
 
+Sea and lake shots (surfing, boats, beaches), where almost everything moves, are detected too and use a sea mode that tracks pan, tilt and zoom from the horizon and fills each sidebar with whole snapshots of the sea.
+
 Landscape videos that are really portrait video with black or blurred bars are detected automatically: the real picture is cropped out and the bars replaced. Genuine landscape video is left alone.
 
 ## Steps
@@ -37,9 +39,9 @@ Landscape videos that are really portrait video with black or blurred bars are d
    | sides as bright or colourful as the centre | `--dim 1 --sat 1` |
    | 4K / smaller output | `--height 2160` / `--height 720` |
    | to see what was never seen | `--debug` (tints fallback areas red) |
-   | override the automatic train/car detection | `--mode travel` or `--mode pan` |
+   | override the automatic choice of camera model | `--mode pan`, `--mode travel` or `--mode sea` |
 
-5. **Read the result.** The script first prints `motion check: ... -> travelling camera` or `turning camera`; mention which mode was used. It then prints `sidebar coverage from real footage: mean X% min Y% max Z%`.
+5. **Read the result.** The script first prints `motion check: ...` and `horizon check: ...` lines showing whether it chose a travelling camera, a sea/lake shot or a turning camera; mention which mode was used. It then prints `sidebar coverage from real footage: mean X% min Y% max Z%`.
    - Above ~50%: good result.
    - Low (under ~25%): the camera barely moved, so there was little extra scenery to use. Most of the sidebars will be the normal blur. Say so plainly; panning or swaying gently while filming helps next time.
    - If the script says "no sidebars detected (looks like genuine landscape)", the video is already true landscape: tell the person and don't produce an output.
@@ -54,6 +56,6 @@ Landscape videos that are really portrait video with black or blurred bars are d
 
 - Travelling shots (train, car, boat windows) work well when the vehicle moves steadily. Reflections on the window move with the camera, not the scenery, so they smear in the sidebars.
 - Works best with handheld clips with natural sway or a pan and a mostly static background: events, concerts, travel, street scenes. A locked-off camera gives nothing extra.
-- Moving things (passers-by, the subject) are removed from the sidebars automatically.
+- Moving things (passers-by, the subject) are removed from the sidebars automatically. Hindsight only uses what the camera already filmed, so something that leaves the frame (a bird, a car) won't continue into the sidebar.
 - Audio is kept.
 - Source and documentation: https://github.com/robhellstrom/hindsight

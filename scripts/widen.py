@@ -22,7 +22,10 @@ re-widened with this method. Genuine landscape video is left alone.
 
 Travelling camera: clips filmed from a train, car or boat (steady one-way motion with
 parallax) are detected and handed to travel.py, which shifts each row of scenery at its
-own speed along the (possibly tilted) direction of travel. Force with --mode travel / pan.
+own speed along the (possibly tilted) direction of travel.
+Sea/lake shots (straight horizon, moving water below) go to seascape.py, which tracks pan, tilt
+and zoom from the horizon only and fills the sidebars with whole, correctly scaled snapshots.
+Force a model with --mode pan / travel / sea.
 
 Usage: python3 widen.py in.mp4 out.mp4 [--height 1080] [--blur 9] [--mode auto] [--debug]
 Runs on macOS, Windows and Linux (Python 3.9+, ffmpeg on PATH). iPhone/Android HDR
@@ -46,8 +49,9 @@ ap.add_argument("--subject-band", type=float, default=0.4,
                 help="central fraction of frame width used for the plate only when nothing else saw that spot (0 = off)")
 ap.add_argument("--debug", action="store_true", help="tint fallback (never-seen) areas red")
 ap.add_argument("--no-detect", action="store_true", help="skip pillarbox detection for landscape input")
-ap.add_argument("--mode", choices=["auto", "pan", "travel"], default="auto",
-                help="pan = camera turns in place (panorama); travel = filmed from a moving vehicle; auto = detect")
+ap.add_argument("--mode", choices=["auto", "pan", "travel", "sea"], default="auto",
+                help="pan = camera turns in place (panorama); travel = filmed from a moving vehicle; "
+                     "sea = sea/lake shot tracked from the horizon (handles zoom); auto = detect")
 args = ap.parse_args()
 warnings.filterwarnings("ignore", "All-NaN")
 
@@ -111,20 +115,29 @@ r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_e
                     "-of", "json", args.inp], capture_output=True, text=True)
 num, den = json.loads(r.stdout)["streams"][0]["r_frame_rate"].split("/"); fps = float(num) / float(den)
 
-# ---------- travelling camera (train, car, boat) -> separate model ----------
+# ---------- special camera models: travelling (train, car, boat) and sea/lake shots ----------
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-if args.mode != "pan":
+def _finish(cov):
+    print(f"sidebar coverage from real footage: mean {cov.mean()*100:.0f}%  min {cov.min()*100:.0f}%  max {cov.max()*100:.0f}%")
+    print("wrote", args.out)
+    sys.exit(0)
+_kw = dict(height=args.height, blur=args.blur, dim=args.dim, sat=args.sat, debug=args.debug)
+if args.mode in ("auto", "travel"):
     import travel
     det = travel.detect(args.inp) if args.mode == "auto" else {"travel": True}
     if args.mode == "auto":
         print(f"motion check: steady={det.get('consistent')} speed={det.get('speed')} parallax={det.get('parallax')}"
-              f" -> {'travelling camera' if det['travel'] else 'turning camera'}")
+              f" -> {'travelling camera' if det['travel'] else 'not travelling'}")
     if det["travel"]:
-        cov = travel.render(args.inp, args.out, fps, height=args.height, blur=args.blur, dim=args.dim,
-                            sat=args.sat, debug=args.debug)
-        print(f"sidebar coverage from real footage: mean {cov.mean()*100:.0f}%  min {cov.min()*100:.0f}%  max {cov.max()*100:.0f}%")
-        print("wrote", args.out)
-        sys.exit(0)
+        _finish(travel.render(args.inp, args.out, fps, **_kw))
+if args.mode in ("auto", "sea"):
+    import seascape
+    det = seascape.detect(args.inp) if args.mode == "auto" else {"sea": True}
+    if args.mode == "auto":
+        print(f"horizon check: straight={det.get('straight')} contrast={det.get('contrast')} "
+              f"water motion={det.get('water_motion')} -> {'sea/lake shot' if det['sea'] else 'turning camera'}")
+    if det["sea"]:
+        _finish(seascape.render(args.inp, args.out, fps, **_kw))
 
 # ---------- pass 1: read small copies & features ----------
 cap = cv2.VideoCapture(args.inp)

@@ -12,13 +12,11 @@ Each animation shows the usual black-bar version on top and the Hindsight result
 
 ### Following a surfer
 
-The camera pans to follow a young surfer along a wave. Almost everything in shot is moving water, so the camera is tracked from the horizon and headlands instead, and the sidebars are filled with whole snapshots of the sea from other moments. About 66% of the sidebar area comes from real footage.
+The camera pans and zooms in to follow a young surfer along a wave. Almost everything in shot is moving water, so Hindsight switches to its sea mode: it tracks the camera's pan, tilt and zoom from the horizon and headlands, and fills the sidebars with whole snapshots of the sea from other moments, scaled to the current zoom. About 66% of the sidebar area comes from real footage.
 
 ![Before and after: surfing clip, black bars vs Hindsight](examples/surf-before-after.gif)
 
 *GIF preview.* Full quality: [original clip](examples/surf-original.mov) · [Hindsight output, untouched](examples/surf-after.mp4)
-
-*This example uses an experimental horizon-tracking mode for sea and lake shots that isn't in `widen.py` yet.*
 
 ### Handheld in the city
 
@@ -27,6 +25,8 @@ A portrait clip panning across Sydney buildings. About 71% of the sidebar area c
 ![Before and after: Sydney city clip, black bars vs Hindsight](examples/city-before-after.gif)
 
 *GIF preview.* Full quality: [original iPhone clip](examples/city-original.mov) · [Hindsight output, untouched](examples/city-after.mp4)
+
+*Watch for the bird that flies across at the end and leaves the live picture on the left. It doesn't reappear in the left sidebar, because the camera never saw it there. Hindsight only shows what the camera has already captured; it never predicts or invents.*
 
 ### Filmed from a train
 
@@ -40,14 +40,17 @@ The originals are the clips exactly as filmed (location data removed). The iPhon
 
 ## What it can do
 
-**Handles two kinds of camera movement, detected automatically:**
+**Handles three kinds of shot, detected automatically:**
 
 | Camera | Typical clip | How the sidebars are filled |
 |---|---|---|
 | **Turning in place** | Concerts, events, street scenes, handheld sway or a pan | Frames are stitched into a spherical panorama around the camera. A per-pixel median removes people and other moving things. |
 | **Travelling** | Out of a train, car or boat window | Scenery ahead of the frame comes from later moments and scenery already passed from earlier ones. Each row moves at its own speed (near track or road faster than distant trees) along the measured direction of travel, so a tilted phone is followed too. |
+| **Sea or lake** | Surfing, boats, swimmers, beaches | Almost everything moves, so the camera's pan, tilt and zoom are tracked only from the horizon and headlands. Each sidebar is filled with as few whole snapshots as possible, scaled to the current zoom, so waves stay intact. |
 
-To spot a travelling shot, Hindsight looks for steady one-way motion where near and far parts of the scene move at clearly different speeds (parallax). Use `--mode travel` or `--mode pan` to override it.
+A **travelling** shot shows steady one-way motion where near and far parts of the scene move at clearly different speeds (parallax). A **sea or lake** shot has a straight, steady horizon with much more movement below it than above. Use `--mode pan`, `--mode travel` or `--mode sea` to override the choice.
+
+**Copes with zoom.** In sea mode, zooming in or out while filming is tracked, and snapshots from before the zoom are scaled to match.
 
 **Fixes letterboxed uploads.** A landscape video that is really portrait video with black or blurred side bars is detected, and the real picture is cropped out and re-widened. Genuine landscape video is left alone.
 
@@ -148,7 +151,7 @@ python3 scripts/widen.py input.mov "output.mp4"
 ```
 </details>
 
-**What you'll see:** Hindsight prints which camera model it chose (turning or travelling) and finishes with a line like `sidebar coverage from real footage: mean 71%`. Above about 50% is a good result. A low figure means the camera barely moved, so there was little extra scenery to use. Expect roughly 10 seconds of processing per second of 1080p video on a modest computer. The output keeps the original sound.
+**What you'll see:** Hindsight prints which camera model it chose (turning, travelling or sea) and finishes with a line like `sidebar coverage from real footage: mean 71%`. Above about 50% is a good result. A low figure means the camera barely moved, so there was little extra scenery to use. Expect roughly 10 seconds of processing per second of 1080p video on a modest computer. The output keeps the original sound.
 
 **Options:**
 
@@ -157,7 +160,7 @@ python3 scripts/widen.py input.mov "output.mp4"
 | Sharper sidebars | `--blur 0` (or `--blur 4`) |
 | Sidebars as bright and colourful as the centre | `--dim 1 --sat 1` |
 | 4K or smaller output | `--height 2160` / `--height 720` |
-| Force a camera model | `--mode travel` (train, car, boat) / `--mode pan` |
+| Force a camera model | `--mode pan` / `--mode travel` (train, car, boat) / `--mode sea` (surf, beach, lake) |
 | Show never-seen areas (tinted red) | `--debug` |
 
 Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 2160`
@@ -177,6 +180,8 @@ Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 21
 - A locked-off camera (tripod, phone on a table) sees nothing beyond its frame, so there is nothing real to fill with.
 - In travel mode, one sidebar is empty at the very start of the clip and the other at the very end, because there is no earlier or later footage to draw from.
 - Reflections on a window move with the camera rather than the scenery, so they smear in the sidebars.
+- Moving things (a bird, a passing car, a wave) only appear in a sidebar if the camera filmed them there. Hindsight never predicts where they would have gone.
+- Zoom is only handled in sea mode so far. In sea mode, zoom is measured from detail along the horizon, so an empty horizon (open sea, no land) gives it little to measure.
 - Nearby objects can look slightly stretched at the seams, which the blur mostly hides.
 
 ## Files
@@ -185,6 +190,7 @@ Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 21
 |---|---|
 | `scripts/widen.py` | Entry point. Normalises the input, picks the camera model, builds the panorama for turning shots. |
 | `scripts/travel.py` | Travelling-camera model (trains, cars, boats). |
+| `scripts/seascape.py` | Sea and lake model: horizon tracking with pan, tilt and zoom. |
 | `scripts/pillarbox.py` | Detects black or blurred side bars in landscape uploads. |
 | `SKILL.md` | Instructions Claude follows when running Hindsight as a skill. |
 | `skill/hindsight.skill` | The packaged Claude Skill, ready to upload (see Option 1). |
