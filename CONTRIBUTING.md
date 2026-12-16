@@ -18,6 +18,8 @@ Keep it friendly and on topic. Anything inappropriate will be deleted and ignore
 
 Do not post or link to anything unlawful or harmful, including any sexual or exploitative content involving minors, violent or hateful material, or footage that breaches someone's privacy or copyright. This project does not accept, keep or redistribute such material. It will be removed as soon as it's seen, the account will be blocked, and it may be reported to GitHub and, where required, to the relevant authorities.
 
+**Sensitive footage: use a stand-in clip.** Hindsight is meant for real-world video, including eyewitness and news footage that may show accidents, violence, injuries or other distressing events. That doesn't mean such footage should be posted here. To report a problem or show a fix, film or choose an ordinary clip with the same kind of camera movement (a similar pan, zoom, travelling shot or set of side bars) and share that instead. If you're unsure whether a clip is suitable, use a stand-in.
+
 Anything you post in Issues or Discussions is stored by GitHub under [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) and [Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies), and you are responsible for what you post. Only clips that the maintainer chooses to add are included in this repository.
 
 ## Ways to help
@@ -43,6 +45,7 @@ Before you share a clip:
   ```
 - **Get permission** from anyone recognisable in it, and from a parent or guardian for anyone under 18.
 - **Only share footage you have the right to share.** Don't share clips taken from TV, YouTube or social media unless you own them or have permission.
+- **Don't share distressing or sensitive footage.** Share a stand-in clip with similar camera movement instead (see "Be respectful, and nothing unlawful" above).
 
 ### Suggest an idea
 
