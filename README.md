@@ -58,7 +58,7 @@ The originals are the clips exactly as filmed (location data removed). The iPhon
 | **Travelling** | Out of a train, car or boat window | Scenery ahead of the frame comes from later moments and scenery already passed from earlier ones. Each row moves at its own speed (near track or road faster than distant trees) along the measured direction of travel, so a tilted phone is followed too. |
 | **Sea or lake** | Surfing, boats, swimmers, beaches | Almost everything moves, so the camera's pan, tilt and zoom are tracked only from the horizon and headlands. Each sidebar is filled with as few whole snapshots as possible, scaled to the current zoom, so waves stay intact. |
 
-A **travelling** shot shows steady one-way motion where near and far parts of the scene move at clearly different speeds (parallax). A **sea or lake** shot has a straight, steady horizon with much more movement below it than above. Use `--mode pan`, `--mode travel` or `--mode sea` to override the choice.
+A **travelling** shot shows steady one-way motion at a constant speed, with the nearby ground at the bottom of the frame moving clearly faster than distant scenery (parallax). A quick pan past nearby people is not mistaken for one. A **sea or lake** shot has a straight, steady horizon with much more movement below it than above. Use `--mode pan`, `--mode travel` or `--mode sea` to override the choice.
 
 **Copes with zoom.** In sea mode, zooming in or out while filming is tracked, and snapshots from before the zoom are scaled to match.
 

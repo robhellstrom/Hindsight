@@ -126,7 +126,8 @@ if args.mode in ("auto", "travel"):
     import travel
     det = travel.detect(args.inp) if args.mode == "auto" else {"travel": True}
     if args.mode == "auto":
-        print(f"motion check: steady={det.get('consistent')} speed={det.get('speed')} parallax={det.get('parallax')}"
+        print(f"motion check: steady={det.get('consistent')} speed={det.get('speed')} parallax={det.get('parallax')} "
+              f"near/far={det.get('near_far')} speed variation={det.get('speed_var')}"
               f" -> {'travelling camera' if det['travel'] else 'not travelling'}")
     if det["travel"]:
         _finish(travel.render(args.inp, args.out, fps, **_kw))

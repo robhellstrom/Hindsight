@@ -50,7 +50,9 @@ def _band_flow(frames, bands=24, min_resp=0.15):
 
 def detect(path):
     """Return dict(travel=bool, ...). A travelling shot has scenery sliding steadily one way,
-    with clearly different speeds at different heights in the frame (parallax)."""
+    with the near ground (bottom of frame) moving clearly faster than the distant scenery
+    (top of frame). A turning camera (a pan) has neither: speed rises and falls as the head
+    or phone turns, and near and far move together."""
     fr = _read_small(path, step=1, limit=150)
     if len(fr) < 20: return dict(travel=False, reason="too short")
     dx, _ = _band_flow(fr)
@@ -58,11 +60,16 @@ def detect(path):
     sign = np.sign(np.nanmedian(med_t))
     consistent = float(np.nanmean(np.sign(med_t) == sign))
     speed = float(np.nanmedian(np.abs(med_t)))                # px/frame at 270 px width
-    bm = np.abs(np.nanmedian(dx, 0)); bm = bm[~np.isnan(bm)]
-    parallax = float(np.percentile(bm, 85) / max(np.percentile(bm, 15), 0.3)) if len(bm) > 4 else 1.0
-    travel = consistent >= 0.85 and speed >= 1.5 and parallax >= 1.6
+    sp = np.abs(med_t); steadiness = float(np.nanstd(sp) / max(np.nanmean(sp), 1e-6))   # 0 = constant speed
+    bm = np.abs(np.nanmedian(dx, 0)); B = len(bm)
+    near_far = float(np.nanmedian(bm[2 * B // 3:]) / max(np.nanmedian(bm[:B // 3]), 0.05))
+    bmv = bm[~np.isnan(bm)]
+    parallax = float(np.percentile(bmv, 85) / max(np.percentile(bmv, 15), 0.3)) if len(bmv) > 4 else 1.0
+    travel = (consistent >= 0.85 and speed >= 1.5 and parallax >= 1.6
+              and near_far >= 1.6 and steadiness <= 0.6)
     return dict(travel=travel, consistent=round(consistent, 2), speed=round(speed, 1),
-                parallax=round(parallax, 1), direction="left-to-right" if sign > 0 else "right-to-left")
+                parallax=round(parallax, 1), near_far=round(near_far, 1), speed_var=round(steadiness, 2),
+                direction="left-to-right" if sign > 0 else "right-to-left")
 
 
 def _qblur(img, s):
