@@ -212,4 +212,4 @@ Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 21
 
 Hindsight is free and open source under the [MIT licence](LICENSE): use it, change it and build on it, including commercially, as long as you keep the copyright notice.
 
-If it's useful to you, you can [buy me a coffee](https://buymeacoffee.com/robhellstrom). Bug reports, ideas and your own before/after clips are welcome in [Issues](https://github.com/robhellstrom/Hindsight/issues) and [Discussions](https://github.com/robhellstrom/Hindsight/discussions).
+If it's useful to you, you can [buy me a coffee](https://buymeacoffee.com/robhellstrom). Bug reports, ideas and your own before/after clips are welcome in [Issues](https://github.com/robhellstrom/Hindsight/issues) and [Discussions](https://github.com/robhellstrom/Hindsight/discussions). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to share clips safely and send changes.
