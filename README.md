@@ -8,7 +8,7 @@ The live picture stays untouched in the centre. The rebuilt sidebars are softly 
 
 ## Examples
 
-Each animation shows the usual black-bar version on top and the Hindsight result below, playing in sync.
+Each animation shows the usual black-bar version on top and the Hindsight result below, playing in sync. They are **GIF previews** with reduced size, colour and frame rate so they load quickly. Follow the links under each one for the full-quality videos.
 
 ### Handheld in the city
 
@@ -16,7 +16,7 @@ A portrait clip panning across Sydney buildings. About 71% of the sidebar area c
 
 ![Before and after: Sydney city clip, black bars vs Hindsight](examples/city-before-after.gif)
 
-Videos: [original iPhone clip](examples/city-original.mov) · [Hindsight output, untouched](examples/city-after.mp4)
+*GIF preview.* Full quality: [original iPhone clip](examples/city-original.mov) · [Hindsight output, untouched](examples/city-after.mp4)
 
 ### Filmed from a train
 
@@ -24,7 +24,7 @@ A portrait clip shot through a train window. Hindsight spots that the camera is 
 
 ![Before and after: train-window clip, black bars vs Hindsight](examples/train-before-after.gif)
 
-Videos: [original iPhone clip](examples/train-original.mov) · [Hindsight output, untouched](examples/train-after.mp4)
+*GIF preview.* Full quality: [original iPhone clip](examples/train-original.mov) · [Hindsight output, untouched](examples/train-after.mp4)
 
 ### Following a surfer
 
@@ -32,7 +32,7 @@ The camera pans to follow a young surfer along a wave. Almost everything in shot
 
 ![Before and after: surfing clip, black bars vs Hindsight](examples/surf-before-after.gif)
 
-Videos: [original clip](examples/surf-original.mov) · [Hindsight output, untouched](examples/surf-after.mp4)
+*GIF preview.* Full quality: [original clip](examples/surf-original.mov) · [Hindsight output, untouched](examples/surf-after.mp4)
 
 *This example uses an experimental horizon-tracking mode for sea and lake shots that isn't in `widen.py` yet.*
 
