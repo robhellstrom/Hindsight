@@ -48,6 +48,16 @@ Portrait video often arrives already turned into landscape, with black bars or a
 
 The originals are the clips exactly as filmed (location data removed). The iPhone files are HEVC with HDR, so download them to play, as some browsers won't play them inline. The "untouched" outputs are Hindsight's results with no further editing. Try it yourself: `python3 scripts/widen.py examples/city-original.mov out.mp4`
 
+## Seen on TV: everyone films in portrait
+
+A current TV ad for Meta's smart glasses ("Keep your eye on the ball") shows a whole tennis crowd filming in portrait, then a few seconds of portrait footage of the match, shown as recorded with Meta glasses. Here is that clip as broadcast (top) and after Hindsight (bottom), with the stands and court filled in from the rest of the camera's sweep.
+
+![Portrait tennis clip from a Meta glasses ad, before and after Hindsight](examples/tennis-meta-glasses-before-after.gif)
+
+*GIF preview of a 1.5-second excerpt, played forward and back.* The original was recorded with Meta glasses, according to the ad. Video recorded on Meta glasses is portrait as well, and Hindsight turns it into 16:9 landscape the same way as phone video: run it through `widen.py`, or attach it in Claude and ask to widen it.
+
+*The excerpt is © Meta and is shown here only to demonstrate and comment on portrait footage. Hindsight is not affiliated with or endorsed by Meta. If you are the rights holder and would like it removed, please open an issue.*
+
 ## What it can do
 
 **Handles three kinds of shot, detected automatically:**
