@@ -12,6 +12,10 @@ Hindsight fills the sides of a video only with what the camera actually filmed a
 
 Changes that break this rule won't be merged, however good they look.
 
+## Be respectful
+
+Keep it friendly and on topic. Anything inappropriate will be deleted and ignored, without discussion. That includes abuse, spam, offensive or explicit material, and clips shared without permission. Repeat offenders will be blocked.
+
 ## Ways to help
 
 ### Report a problem
