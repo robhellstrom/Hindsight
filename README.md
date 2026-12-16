@@ -8,27 +8,35 @@ The live picture stays untouched in the centre. The rebuilt sidebars are softly 
 
 ## Examples
 
+Each animation shows the usual black-bar version on top and the Hindsight result below, playing in sync.
+
 ### Handheld in the city
 
-A portrait clip panning across Sydney buildings (left) and the Hindsight result (right). About 71% of the sidebar area comes from real footage of the street, captured as the phone moved.
+A portrait clip panning across Sydney buildings. About 71% of the sidebar area comes from real footage of the street, captured as the phone moved.
 
-![Before and after: Sydney city clip widened to 16:9](examples/city-compare.jpg)
+![Before and after: Sydney city clip, black bars vs Hindsight](examples/city-before-after.gif)
 
-![Hindsight widening a handheld city clip](examples/city-after.gif)
-
-Videos: [original iPhone clip](examples/city-original.mov) · [Hindsight result (16:9)](examples/city-after.mp4)
+Videos: [original iPhone clip](examples/city-original.mov) · [Hindsight output, untouched](examples/city-after.mp4)
 
 ### Filmed from a train
 
-A portrait clip shot through a train window (left) and the result (right). Hindsight spots that the camera is travelling and switches mode: the sidebars show scenery the train passed a moment earlier or was about to pass, with the near track moving faster than the distant trees.
+A portrait clip shot through a train window. Hindsight spots that the camera is travelling and switches mode: the sidebars show scenery the train passed a moment earlier or was about to pass, with the near track moving faster than the distant trees.
 
-![Before and after: portrait train clip widened to 16:9](examples/train-compare.jpg)
+![Before and after: train-window clip, black bars vs Hindsight](examples/train-before-after.gif)
 
-![Hindsight widening a train-window clip](examples/train-after.gif)
+Videos: [original iPhone clip](examples/train-original.mov) · [Hindsight output, untouched](examples/train-after.mp4)
 
-Videos: [original iPhone clip](examples/train-original.mov) · [Hindsight result (16:9)](examples/train-after.mp4)
+### Following a surfer
 
-The originals are untouched iPhone files (HEVC with HDR), so download them to play; some browsers won't play them inline. Try them yourself with `python3 scripts/widen.py examples/city-original.mov out.mp4`.
+The camera pans to follow a young surfer along a wave. Almost everything in shot is moving water, so the camera is tracked from the horizon and headlands instead, and the sidebars are filled with whole snapshots of the sea from other moments. About 66% of the sidebar area comes from real footage.
+
+![Before and after: surfing clip, black bars vs Hindsight](examples/surf-before-after.gif)
+
+Videos: [original clip](examples/surf-original.mov) · [Hindsight output, untouched](examples/surf-after.mp4)
+
+*This example uses an experimental horizon-tracking mode for sea and lake shots that isn't in `widen.py` yet.*
+
+The originals are the clips exactly as filmed (location data removed). The iPhone files are HEVC with HDR, so download them to play, as some browsers won't play them inline. The "untouched" outputs are Hindsight's results with no further editing. Try it yourself: `python3 scripts/widen.py examples/city-original.mov out.mp4`
 
 ## What it can do
 
