@@ -12,9 +12,13 @@ Hindsight fills the sides of a video only with what the camera actually filmed a
 
 Changes that break this rule won't be merged, however good they look.
 
-## Be respectful
+## Be respectful, and nothing unlawful
 
 Keep it friendly and on topic. Anything inappropriate will be deleted and ignored, without discussion. That includes abuse, spam, offensive or explicit material, and clips shared without permission. Repeat offenders will be blocked.
+
+Do not post or link to anything unlawful or harmful, including any sexual or exploitative content involving minors, violent or hateful material, or footage that breaches someone's privacy or copyright. This project does not accept, keep or redistribute such material. It will be removed as soon as it's seen, the account will be blocked, and it may be reported to GitHub and, where required, to the relevant authorities.
+
+Anything you post in Issues or Discussions is stored by GitHub under [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) and [Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies), and you are responsible for what you post. Only clips that the maintainer chooses to add are included in this repository.
 
 ## Ways to help
 
