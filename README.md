@@ -2,6 +2,8 @@
 
 **Turn portrait phone video into landscape 16:9 using real footage, not blur or AI fill.**
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20Hindsight-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/robhellstrom)
+
 When a vertical video is shown on a wide screen you usually get black bars or a stretched blur. Hindsight fills the sides with scenery the camera *actually saw* at other moments in the same clip. Phones sway, pan and travel, so most clips have captured far more than any single frame shows.
 
 The live picture stays untouched in the centre. The rebuilt sidebars are softly blurred and dimmed so viewers can tell they are reconstructed. Nothing is invented: anything the camera never saw falls back to a conventional blur.
@@ -205,3 +207,9 @@ Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 21
 | `SKILL.md` | Instructions Claude follows when running Hindsight as a skill. |
 | `skill/hindsight.skill` | The packaged Claude Skill, ready to upload (see Option 1). |
 | `examples/` | The before/after videos and images shown above. |
+
+## Support and licence
+
+Hindsight is free and open source under the [MIT licence](LICENSE): use it, change it and build on it, including commercially, as long as you keep the copyright notice.
+
+If it's useful to you, you can [buy me a coffee](https://buymeacoffee.com/robhellstrom). Bug reports, ideas and your own before/after clips are welcome in [Issues](https://github.com/robhellstrom/Hindsight/issues) and [Discussions](https://github.com/robhellstrom/Hindsight/discussions).
