@@ -36,6 +36,14 @@ A portrait clip shot through a train window. Hindsight spots that the camera is 
 
 *GIF preview.* Full quality: [original iPhone clip](examples/train-original.mov) · [Hindsight output, untouched](examples/train-after.mp4)
 
+### Replacing existing side bars
+
+Portrait video often arrives already turned into landscape, with black bars or a stretched, blurred copy of itself down each side. Phones, editing apps and TV news do this all the time. Give Hindsight that landscape file as it is: it finds the real portrait picture inside, crops it out, and replaces the bars with real scenery. Here the city clip was given typical blurred side bars first.
+
+![Before and after: blurred side bars replaced by Hindsight](examples/bars-before-after.gif)
+
+*GIF preview.* Full quality: [input with blurred bars](examples/bars-blurred-input.mp4) · [Hindsight output, untouched](examples/bars-blurred-after.mp4)
+
 The originals are the clips exactly as filmed (location data removed). The iPhone files are HEVC with HDR, so download them to play, as some browsers won't play them inline. The "untouched" outputs are Hindsight's results with no further editing. Try it yourself: `python3 scripts/widen.py examples/city-original.mov out.mp4`
 
 ## What it can do
@@ -52,7 +60,7 @@ A **travelling** shot shows steady one-way motion where near and far parts of th
 
 **Copes with zoom.** In sea mode, zooming in or out while filming is tracked, and snapshots from before the zoom are scaled to match.
 
-**Fixes letterboxed uploads.** A landscape video that is really portrait video with black or blurred side bars is detected, and the real picture is cropped out and re-widened. Genuine landscape video is left alone.
+**Replaces existing side bars.** A landscape video that is really portrait video with black or blurred side bars (also called pillarboxing) is detected automatically. The real picture is cropped out and re-widened, and the bars are replaced with real scenery. It needs both clear signs (bars with almost no detail, and a fixed, sharp edge where the picture starts) before it acts, so genuine landscape video is left alone.
 
 **Copes with phone footage straight from the camera.** HDR (Dolby Vision / HLG), rotated and HEVC files are converted automatically. Audio is kept.
 
@@ -78,8 +86,8 @@ Hindsight is packaged as a Claude Skill. Claude runs it for you in the cloud, so
 **Every time after that:**
 
 1. Open the Claude app on any device (or claude.ai) and start a new chat.
-2. Attach a portrait video straight from your camera roll.
-3. Type **"widen this video"**.
+2. Attach a portrait video straight from your camera roll, or a landscape video that has black or blurred side bars.
+3. Type **"widen this video"** (or **"replace the side bars"** for a landscape video with bars).
 4. Claude sends back the 16:9 version, and tells you how much of the sidebars came from real footage.
 
 You can also ask for changes in plain words, like *"make the sides sharper"*, *"keep the colours as bright as the middle"* or *"make it 4K"*.
@@ -165,6 +173,8 @@ python3 scripts/widen.py input.mov "output.mp4"
 
 Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 2160`
 
+**Replacing black or blurred side bars:** there is nothing extra to do. Run the same command on the landscape file, and Hindsight reports `landscape input with blurred sidebars; real picture at x=… w=…` (or `black sidebars`) before widening. If it says `nothing to do`, it found no side bars: the video is genuine landscape. Add `--no-detect` to skip this check.
+
 **Try it on the examples first:** `python3 scripts/widen.py examples/city-original.mov city-test.mp4`
 
 ### Troubleshooting
@@ -173,7 +183,7 @@ Example: `python3 scripts/widen.py clip.mov "clip wide.mp4" --blur 4 --height 21
 - **`No module named cv2` (or `numpy` / `scipy`)**: the packages aren't installed in the Python you're running. On Mac or Linux, run `source .venv/bin/activate` first.
 - **`externally-managed-environment` error from pip**: use the `.venv` steps above, rather than installing into the system Python.
 - **Sides mostly blurry**: the camera hardly moved. Hindsight can only show what the camera actually saw, so a slow pan or gentle sway while filming gives it much more to work with.
-- **"nothing to do" on a landscape video**: it's genuine landscape footage with no side bars, so there's nothing to replace.
+- **"nothing to do" on a landscape video**: Hindsight found no side bars, so the footage is genuine landscape and there's nothing to replace. Bars with logos, text or graphics running across the edge of the picture can stop detection.
 
 ## Limits
 
