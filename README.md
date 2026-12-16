@@ -10,6 +10,16 @@ The live picture stays untouched in the centre. The rebuilt sidebars are softly 
 
 Each animation shows the usual black-bar version on top and the Hindsight result below, playing in sync. They are **GIF previews** with reduced size, colour and frame rate so they load quickly. Follow the links under each one for the full-quality videos.
 
+### Following a surfer
+
+The camera pans to follow a young surfer along a wave. Almost everything in shot is moving water, so the camera is tracked from the horizon and headlands instead, and the sidebars are filled with whole snapshots of the sea from other moments. About 66% of the sidebar area comes from real footage.
+
+![Before and after: surfing clip, black bars vs Hindsight](examples/surf-before-after.gif)
+
+*GIF preview.* Full quality: [original clip](examples/surf-original.mov) · [Hindsight output, untouched](examples/surf-after.mp4)
+
+*This example uses an experimental horizon-tracking mode for sea and lake shots that isn't in `widen.py` yet.*
+
 ### Handheld in the city
 
 A portrait clip panning across Sydney buildings. About 71% of the sidebar area comes from real footage of the street, captured as the phone moved.
@@ -25,16 +35,6 @@ A portrait clip shot through a train window. Hindsight spots that the camera is 
 ![Before and after: train-window clip, black bars vs Hindsight](examples/train-before-after.gif)
 
 *GIF preview.* Full quality: [original iPhone clip](examples/train-original.mov) · [Hindsight output, untouched](examples/train-after.mp4)
-
-### Following a surfer
-
-The camera pans to follow a young surfer along a wave. Almost everything in shot is moving water, so the camera is tracked from the horizon and headlands instead, and the sidebars are filled with whole snapshots of the sea from other moments. About 66% of the sidebar area comes from real footage.
-
-![Before and after: surfing clip, black bars vs Hindsight](examples/surf-before-after.gif)
-
-*GIF preview.* Full quality: [original clip](examples/surf-original.mov) · [Hindsight output, untouched](examples/surf-after.mp4)
-
-*This example uses an experimental horizon-tracking mode for sea and lake shots that isn't in `widen.py` yet.*
 
 The originals are the clips exactly as filmed (location data removed). The iPhone files are HEVC with HDR, so download them to play, as some browsers won't play them inline. The "untouched" outputs are Hindsight's results with no further editing. Try it yourself: `python3 scripts/widen.py examples/city-original.mov out.mp4`
 
